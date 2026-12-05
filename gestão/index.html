@@ -20,5 +20,64 @@ if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => navigator.serviceWorker.register("sw.js"));
 }
 </script>
+  <script>
+(function () {
+  var COLUNAS_FIXAS = 3; // código, nome e categoria
+
+  function tabelaProdutos() {
+    return Array.prototype.find.call(document.querySelectorAll('table'), function (t) {
+      return Array.prototype.some.call(t.querySelectorAll('button'), function (b) {
+        return b.textContent.trim() === 'Editar';
+      });
+    });
+  }
+
+  function fixarColunas() {
+    var t = tabelaProdutos();
+    if (!t) return;
+    var linhas = t.querySelectorAll('tr');
+    var primeira = linhas[0];
+    if (!primeira) return;
+    var celulasTopo = primeira.children;
+    var esquerda = 0;
+    for (var i = 0; i < COLUNAS_FIXAS && i < celulasTopo.length; i++) {
+      var largura = celulasTopo[i].getBoundingClientRect().width;
+      for (var j = 0; j < linhas.length; j++) {
+        var c = linhas[j].children[i];
+        if (!c) continue;
+        var noCabecalho = linhas[j].parentElement.tagName === 'THEAD' || c.tagName === 'TH';
+        c.style.position = 'sticky';
+        c.style.left = esquerda + 'px';
+        c.style.zIndex = noCabecalho ? '3' : '2';
+        c.style.background = noCabecalho ? '#f3f4f6' : '#ffffff';
+      }
+      esquerda += largura;
+    }
+  }
+
+  // Clicar na linha (fora dos botões) aciona o botão "Editar" dessa linha
+  document.addEventListener('click', function (e) {
+    var tr = e.target.closest && e.target.closest('tr');
+    if (!tr || e.target.closest('button, a, input, select, textarea, label')) return;
+    var t = tr.closest('table');
+    if (!t || tabelaProdutos() !== t) return;
+    if (tr.parentElement.tagName !== 'TBODY') return;
+    var editar = Array.prototype.find.call(tr.querySelectorAll('button'), function (b) {
+      return b.textContent.trim() === 'Editar';
+    });
+    if (editar) editar.click();
+  });
+
+  // Reaplica as colunas fixas sempre que a tela for redesenhada
+  var pendente = null;
+  var observador = new MutationObserver(function () {
+    clearTimeout(pendente);
+    pendente = setTimeout(fixarColunas, 150);
+  });
+  observador.observe(document.body, { childList: true, subtree: true });
+  fixarColunas();
+})();
+</script>
+
 </body>
 </html>
