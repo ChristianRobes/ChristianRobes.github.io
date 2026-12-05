@@ -78,6 +78,41 @@ if ("serviceWorker" in navigator) {
   fixarColunas();
 })();
 </script>
+<script>
+(function () {
+  var TAMANHOS_EXTRAS = ['36','38','40','42','44','46','48','50','52','54','56','58','60','62','64','66','68','70','PP','P','M','G','GG','XG','EXG','XXG'];
+
+  function listasDeTamanho() {
+    return Array.prototype.filter.call(document.querySelectorAll('select'), function (s) {
+      var valores = Array.prototype.map.call(s.options, function (o) { return o.value.trim(); });
+      return valores.indexOf('PP') > -1 || valores.indexOf('G1') > -1 || valores.indexOf('48') > -1;
+    });
+  }
+
+  function ampliar() {
+    listasDeTamanho().forEach(function (s) {
+      var valores = Array.prototype.map.call(s.options, function (o) { return o.value.trim(); });
+      TAMANHOS_EXTRAS.forEach(function (t) {
+        if (valores.indexOf(t) === -1) {
+          var op = document.createElement('option');
+          op.value = t;
+          op.textContent = t;
+          s.appendChild(op);
+          valores.push(t);
+        }
+      });
+    });
+  }
+
+  var pendente = null;
+  var observador = new MutationObserver(function () {
+    clearTimeout(pendente);
+    pendente = setTimeout(ampliar, 150);
+  });
+  observador.observe(document.body, { childList: true, subtree: true });
+  ampliar();
+})();
+</script>
 
 </body>
 </html>
