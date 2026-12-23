@@ -56,7 +56,7 @@ function pricingPage(){let cfg={};try{cfg=JSON.parse(localStorage.getItem("cr_pr
 <div class="field"><label>Parcela cartão caixa (R$/mês)</label><input id="bpCard" type="number" min="0" step="1" value="${v("card",1000)}"></div>
 <div class="field"><label>Margem alvo (%)</label><input id="bpMargin" type="number" min="0" max="80" step="1" value="${v("margin",15)}"></div>
 <div class="field"><label>Margem referência (%)</label><input id="bpRef" type="number" min="0" max="80" step="1" value="${v("ref",20)}"></div>
-<div class="field"><label>Taxa da venda (%)</label><input id="bpFee" type="number" min="0" max="80" step=".01" value="${v("fee",0)}"></div>
+<div class="field"><label>Forma de pagamento</label><select id="bpFee"><option value="0">Pix / dinheiro — taxa 0%</option><option value="7" selected>Crédito parcelado até 3x, máx. 4x — taxa 7% no total</option></select></div>
 <div class="field"><label>Frete/embalagem médio (R$)</label><input id="bpExtra" type="number" min="0" step=".01" value="${v("extra",0)}"></div>
 <div class="field"><label>Ticket médio (R$)</label><input id="bpTicket" type="number" min="1" step="1" value="${v("ticket",250)}"></div>
 </div><div id="batchGoal" class="notice" style="margin-top:14px"></div><div id="batchResult" style="margin-top:14px;display:grid;gap:10px"></div></div><div class="notice warn">É simulação: nenhum preço muda aqui. Fixos operacionais não incluem mercadoria do cartão para não contar duas vezes. Transpassado é isca travada.</div>`}
