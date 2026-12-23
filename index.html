@@ -55,15 +55,17 @@ a{color:inherit}
 
 /* ---------- hero ---------- */
 .hero{background:radial-gradient(1100px 560px at 78% -10%,rgba(199,204,212,.20),transparent 60%),radial-gradient(700px 420px at 8% 110%,rgba(199,204,212,.10),transparent 60%),linear-gradient(160deg,#101216 0%,var(--ink) 55%,#050506 100%);color:#fff;overflow:hidden}
-.hero .w{display:grid;gap:1.6rem;padding-top:clamp(2rem,6vw,4rem);padding-bottom:clamp(2rem,6vw,3.6rem)}
+.hero .w{display:grid;grid-template-columns:minmax(0,1fr);gap:1.6rem;padding-top:clamp(2rem,6vw,4rem);padding-bottom:clamp(2rem,6vw,3.6rem)}
 @media(min-width:920px){.hero .w{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:center;gap:3rem}}
 .eyebrow{font-size:.74rem;letter-spacing:.28em;text-transform:uppercase;color:var(--silver)}
 .hero h1{font-family:var(--display);font-weight:600;font-size:clamp(2.5rem,8vw,4.6rem);line-height:1.03;margin-top:1rem;max-width:13ch;text-wrap:balance}
 .hero h1 em{font-style:italic;color:var(--silver)}
 .hero .sub{margin-top:1.15rem;max-width:44ch;color:#d6dae0;font-size:1.05rem}
-.hero .acts{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.9rem}
+.hero .acts{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.9rem;max-width:100%}
+.hero .acts .btn{flex:1 1 150px;min-width:0}
 .hero .note{margin-top:1.2rem;font-size:.88rem;color:var(--silver2)}
-.stage{position:relative;perspective:1100px}
+.hero .w>*{min-width:0;max-width:100%}
+.stage{position:relative;perspective:1100px;min-width:0;max-width:100%}
 .frame{position:relative;border:1px solid rgba(199,204,212,.28);border-radius:18px;background:linear-gradient(180deg,#1b1e24,#0d0e11);box-shadow:0 34px 80px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.08);overflow:hidden;touch-action:pan-y;transform-style:preserve-3d;will-change:transform}
 .frame::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 1px,transparent 1px 30px);pointer-events:none}
 .frame img.look{display:block;width:100%;height:min(74vh,640px);object-fit:contain;object-position:center bottom;transition:opacity .45s ease;user-select:none;-webkit-user-drag:none}
@@ -203,7 +205,7 @@ dialog::backdrop{background:rgba(5,5,7,.62);backdrop-filter:blur(3px)}
 
 <header class="hdr">
   <div class="w">
-    <a class="logo" href="#" aria-label="Christian Robes — início"><img src="assets/logo-symbol.webp?v=7" alt="" width="340" height="340"><span>CHRISTIAN ROBES</span></a>
+    <a class="logo" href="#" aria-label="Christian Robes — início"><img src="assets/logo-symbol.webp?v=8" alt="" width="340" height="340"><span>CHRISTIAN ROBES</span></a>
     <nav class="nav" aria-label="Principal">
       <a href="#catalogo">Catálogo</a>
       <a href="#como-funciona">Como funciona</a>
@@ -272,7 +274,7 @@ dialog::backdrop{background:rgba(5,5,7,.62);backdrop-filter:blur(3px)}
 
 <footer class="foot">
   <div class="w">
-    <div class="foot-logo"><img src="assets/logo-symbol.webp?v=7" alt="" width="340" height="340" loading="lazy"><span>CHRISTIAN ROBES</span></div>
+    <div class="foot-logo"><img src="assets/logo-symbol.webp?v=8" alt="" width="340" height="340" loading="lazy"><span>CHRISTIAN ROBES</span></div>
     <span>Atendimento pelo WhatsApp: <a href="https://wa.me/5511915124211?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Christian%20Robes." target="_blank" rel="noopener">(11) 91512-4211</a></span>
   </div>
 </footer>
