@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Christian Robes — Moda Social</title>
 <meta name="description" content="Christian Robes: moda social com elegância e presença. Veja as peças do catálogo e confirme tamanho e disponibilidade pelo WhatsApp.">
+<link rel="canonical" href="https://christianrobes.github.io/">
+<meta name="theme-color" content="#0a0a0b">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Christian Robes — Moda Social">
+<meta property="og:description" content="Moda social masculina e feminina no Vale das Virtudes, perto do metrô Capão Redondo. Veja as peças e confirme disponibilidade pelo WhatsApp.">
+<meta property="og:url" content="https://christianrobes.github.io/">
+<meta property="og:image" content="https://christianrobes.github.io/assets/products/americano-marrom-2.webp">
+<link rel="icon" href="assets/logo-symbol.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,700&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -205,7 +213,7 @@ dialog::backdrop{background:rgba(5,5,7,.62);backdrop-filter:blur(3px)}
 
 <header class="hdr">
   <div class="w">
-    <a class="logo" href="#" aria-label="Christian Robes — início"><img src="assets/logo-symbol.webp?v=12" alt="" width="340" height="340"><span>CHRISTIAN ROBES</span></a>
+    <a class="logo" href="#" aria-label="Christian Robes — início"><img src="assets/logo-symbol.webp?v=13" alt="" width="340" height="340"><span>CHRISTIAN ROBES</span></a>
     <nav class="nav" aria-label="Principal">
       <a href="#catalogo">Catálogo</a>
       <a href="#como-funciona">Como funciona</a>
@@ -221,10 +229,10 @@ dialog::backdrop{background:rgba(5,5,7,.62);backdrop-filter:blur(3px)}
       <div>
         <p class="eyebrow">Christian Robes · Moda Social</p>
         <h1>Elegância que se veste com <em>presença</em>.</h1>
-        <p class="sub">Veja as peças do catálogo com calma, escolha o tamanho e confirme a disponibilidade direto com a loja pelo WhatsApp.</p>
+        <p class="sub">Moda social no Vale das Virtudes, perto do metrô Capão Redondo. Escolha a peça e confirme tamanho e disponibilidade direto com a loja pelo WhatsApp.</p>
         <div class="acts">
           <a class="btn btn-w" href="#catalogo">Ver o catálogo</a>
-          <a class="btn btn-o" href="https://wa.me/5511915124211?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Christian%20Robes%20e%20quero%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener">Falar no WhatsApp</a>
+          <a class="btn btn-o" id="heroWhats" href="https://wa.me/5511915124211?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20consultar%20o%20Terno%20americano%20marrom." target="_blank" rel="noopener">Consultar este terno</a>
         </div>
         <p class="note">Toque e arraste sobre a foto para sentir o tecido de perto.</p>
       </div>
@@ -237,7 +245,7 @@ dialog::backdrop{background:rgba(5,5,7,.62);backdrop-filter:blur(3px)}
               <p class="nm" id="heroName">Terno americano marrom</p>
               <p class="hint">Arraste para ondular</p>
             </div>
-            <p class="pr" id="heroPrice"></p>
+            <p class="pr" id="heroPrice">R$ 450,00</p>
           </div>
         </div>
         <div class="looks" id="heroLooks" role="group" aria-label="Trocar peça em destaque"></div>
@@ -274,7 +282,8 @@ dialog::backdrop{background:rgba(5,5,7,.62);backdrop-filter:blur(3px)}
 
 <footer class="foot">
   <div class="w">
-    <div class="foot-logo"><img src="assets/logo-symbol.webp?v=12" alt="" width="340" height="340" loading="lazy"><span>CHRISTIAN ROBES</span></div>
+    <div class="foot-logo"><img src="assets/logo-symbol.webp?v=13" alt="" width="340" height="340" loading="lazy"><span>CHRISTIAN ROBES</span></div>
+    <span>Rua Lanzarote, 13 — Vale das Virtudes, São Paulo/SP · <a href="https://www.google.com/maps/search/?api=1&query=Rua+Lanzarote+13+S%C3%A3o+Paulo" target="_blank" rel="noopener">Ver no mapa</a> · <a href="https://www.instagram.com/christianrobes_/" target="_blank" rel="noopener">@christianrobes_</a></span>
     <span>Atendimento pelo WhatsApp: <a href="https://wa.me/5511915124211?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Christian%20Robes." target="_blank" rel="noopener">(11) 91512-4211</a></span>
   </div>
 </footer>
@@ -343,14 +352,14 @@ function toast(msg){
 
 /* ---------------- hero ---------------- */
 var LOOKS=[
-  {slug:'terno-marrom',name:'Terno americano marrom',img:localImg('americano-marrom',2)},
-  {slug:'terno-transpassado-caqui',name:'Terno transpassado xadrez caqui',img:localImg('transpassado-xadrez-caqui',1)},
-  {slug:'terno-azul-petroleo',name:'Terno italiano azul petróleo',img:localImg('italiano-azul-petroleo',2)}
+  {slug:'terno-marrom',name:'Terno americano marrom',price:450,img:localImg('americano-marrom',2)},
+  {slug:'terno-transpassado-caqui',name:'Terno transpassado xadrez caqui',price:850,img:localImg('transpassado-xadrez-caqui',1)},
+  {slug:'terno-azul-petroleo',name:'Terno italiano azul petróleo',price:650,img:localImg('italiano-azul-petroleo',2)}
 ];
 var products=[],bySlug={},heroIdx=0,heroTimer=0,heroTouched=false;
 function heroPrice(){
   var p=bySlug[LOOKS[heroIdx].slug];
-  $('heroPrice').textContent=p?money(p.price):'';
+  $('heroPrice').textContent=money(p?p.price:LOOKS[heroIdx].price);var hw=$('heroWhats');if(hw)hw.href='https://wa.me/'+WA+'?text='+encodeURIComponent('Olá! Vim pelo site e quero consultar o '+LOOKS[heroIdx].name+' ('+money(p?p.price:LOOKS[heroIdx].price)+'). Pode confirmar tamanho e disponibilidade?');
 }
 function setHero(i,manual){
   heroIdx=(i+LOOKS.length)%LOOKS.length;
@@ -427,7 +436,7 @@ function artHTML(p,badge){
     return '<span class="art"><span class="ph"><span class="mono">CR</span><span>Foto em breve</span></span>'+(badge||'')+'</span>';
   }
   var im=imgs[0];
-  return '<span class="art"><img src="'+esc(im.src)+'"'+(im.srcset?' srcset="'+esc(im.srcset)+'" sizes="(max-width:760px) 46vw, 280px"':'')+' alt="'+esc(p.name)+'" loading="lazy">'+(badge||'')+'</span>';
+  return '<span class="art"><img src="'+esc(im.src)+'"'+(im.srcset?' srcset="'+esc(im.srcset)+'" sizes="(max-width:760px) 46vw, 280px"':'')+' alt="'+esc(p.name)+'" loading="lazy" onerror="this.remove()">'+(badge||'')+'</span>';
 }
 function renderChips(){
   var cats=[];
