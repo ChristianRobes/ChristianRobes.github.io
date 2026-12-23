@@ -1,4 +1,4 @@
-const CACHE = "cr-gestao-v9";
+const CACHE = "cr-gestao-v10";
 
 self.addEventListener("install", () => self.skipWaiting());
 
