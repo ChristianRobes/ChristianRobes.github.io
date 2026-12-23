@@ -17,14 +17,14 @@
   --r:10px;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55;-webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{margin:0;max-width:100%;overflow-x:clip;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55;-webkit-text-size-adjust:100%}
 h1,h2,h3,p{margin:0}
 button,input{font:inherit;color:inherit}
 button{cursor:pointer}
 a{color:inherit}
 :focus-visible{outline:2px solid var(--silver2);outline-offset:2px}
-.w{max-width:1180px;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+.w{width:100%;max-width:1180px;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
 
 /* ---------- header ---------- */
 .hdr{position:sticky;top:0;z-index:30;background:rgba(10,10,11,.96);color:#fff;border-bottom:1px solid rgba(199,204,212,.22);backdrop-filter:blur(8px)}
@@ -203,7 +203,7 @@ dialog::backdrop{background:rgba(5,5,7,.62);backdrop-filter:blur(3px)}
 
 <header class="hdr">
   <div class="w">
-    <a class="logo" href="#" aria-label="Christian Robes — início"><img src="assets/logo-symbol.webp?v=6" alt="" width="340" height="340"><span>CHRISTIAN ROBES</span></a>
+    <a class="logo" href="#" aria-label="Christian Robes — início"><img src="assets/logo-symbol.webp?v=7" alt="" width="340" height="340"><span>CHRISTIAN ROBES</span></a>
     <nav class="nav" aria-label="Principal">
       <a href="#catalogo">Catálogo</a>
       <a href="#como-funciona">Como funciona</a>
@@ -272,7 +272,7 @@ dialog::backdrop{background:rgba(5,5,7,.62);backdrop-filter:blur(3px)}
 
 <footer class="foot">
   <div class="w">
-    <div class="foot-logo"><img src="assets/logo-symbol.webp?v=6" alt="" width="340" height="340" loading="lazy"><span>CHRISTIAN ROBES</span></div>
+    <div class="foot-logo"><img src="assets/logo-symbol.webp?v=7" alt="" width="340" height="340" loading="lazy"><span>CHRISTIAN ROBES</span></div>
     <span>Atendimento pelo WhatsApp: <a href="https://wa.me/5511915124211?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Christian%20Robes." target="_blank" rel="noopener">(11) 91512-4211</a></span>
   </div>
 </footer>
