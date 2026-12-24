@@ -145,7 +145,7 @@ function ajustarCatalogo(){
   else if(/vermelho/i.test(nome))it=ITEMS[4];
   if(!it)return;
   card.dataset.crp='1';
-  var pr=card.querySelector('.pr');if(pr)pr.innerHTML=precoHTML(it);
+  var pr=card.querySelector('.cprice')||card.querySelector('.pr');if(pr)pr.innerHTML=precoHTML(it);
   var sh=el('button','crp-btn sec crp-share','Compartilhar');
   sh.addEventListener('click',function(e){e.stopPropagation();compartilhar(it,sh);});
   card.appendChild(sh);
