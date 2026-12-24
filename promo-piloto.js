@@ -135,6 +135,9 @@ function hero(){
  }else if(linha&&linha.style.display!=='none'){linha.style.display='none';}
 }
 function ajustarCatalogo(){
+ document.querySelectorAll('#grid *').forEach(function(elx){
+  if(elx.children.length===0 && /R\$\s*399/.test(elx.textContent||'')) elx.innerHTML='<s>R$ 450</s> R$ 319 até 31/12';
+ });
  document.querySelectorAll('#grid .card').forEach(function(card){
   if(card.dataset.crp)return;
   var nm=card.querySelector('.nm');if(!nm)return;
