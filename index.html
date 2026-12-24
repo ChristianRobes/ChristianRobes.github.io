@@ -9,14 +9,14 @@
 <meta name="theme-color" content="#0a0a0b">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Christian Robes — Moda Social">
-<meta property="og:description" content="Promoção de fim de ano até 31/12: terno americano de R$ 399 por R$ 319. Veja as peças e confirme tamanho e disponibilidade pelo WhatsApp.">
+<meta property="og:description" content="Moda social masculina e feminina no Vale das Virtudes, perto do metrô Capão Redondo. Veja as peças e confirme disponibilidade pelo WhatsApp.">
 <meta property="og:url" content="https://christianrobes.github.io/">
 <meta property="og:image" content="https://christianrobes.github.io/assets/products/americano-marrom-2.webp">
 <link rel="icon" href="assets/logo-symbol.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,700&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Christian Robes — Promoção de fim de ano até 31/12"><meta name="twitter:description" content="Terno americano de R$ 399 por R$ 319 até 31/12. Veja as peças e confirme tamanho e disponibilidade pelo WhatsApp."><meta name="twitter:image" content="https://christianrobes.github.io/assets/products/americano-marrom-2.webp"><script src="pedidos.js" defer></script><script src="promo-piloto.js" defer></script>
+<script src="pedidos.js" defer></script>
 <style>
 :root{
   --ink:#0a0a0b; --ink2:#16181c; --paper:#ffffff; --mist:#f4f5f7; --art:#eceef1;
@@ -245,7 +245,7 @@ dialog::backdrop{background:rgba(5,5,7,.62);backdrop-filter:blur(3px)}
               <p class="nm" id="heroName">Terno americano marrom</p>
               <p class="hint">Arraste para ondular</p>
             </div>
-            <p class="pr" id="heroPrice">R$ 450,00</p>
+            <p class="pr" id="heroPrice">De R$ 399 por R$ 319</p>
           </div>
         </div>
         <div class="looks" id="heroLooks" role="group" aria-label="Trocar peça em destaque"></div>
@@ -352,14 +352,14 @@ function toast(msg){
 
 /* ---------------- hero ---------------- */
 var LOOKS=[
-  {slug:'terno-marrom',name:'Terno americano marrom',price:450,img:localImg('americano-marrom',2)},
-  {slug:'terno-transpassado-caqui',name:'Terno transpassado xadrez caqui',price:850,img:localImg('transpassado-xadrez-caqui',1)},
-  {slug:'terno-azul-petroleo',name:'Terno italiano azul petróleo',price:650,img:localImg('italiano-azul-petroleo',2)}
+  {slug:'terno-marrom',name:'Terno americano marrom',price:319,img:localImg('americano-marrom',2)},
+  {slug:'terno-transpassado-caqui',name:'Terno transpassado xadrez caqui',price:649,img:localImg('transpassado-xadrez-caqui',1)},
+  {slug:'terno-azul-petroleo',name:'Terno italiano azul petróleo',price:499,img:localImg('italiano-azul-petroleo',2)}
 ];
 var products=[],bySlug={},heroIdx=0,heroTimer=0,heroTouched=false;
 function heroPrice(){
-  var p=bySlug[LOOKS[heroIdx].slug];
-  $('heroPrice').textContent=money(p?p.price:LOOKS[heroIdx].price);var hw=$('heroWhats');if(hw)hw.href='https://wa.me/'+WA+'?text='+encodeURIComponent('Olá! Vim pelo site e quero consultar o '+LOOKS[heroIdx].name+' ('+money(p?p.price:LOOKS[heroIdx].price)+'). Pode confirmar tamanho e disponibilidade?');
+  var promo=LOOKS[heroIdx].price;
+  $('heroPrice').textContent='Promoção até 31/12: '+money(promo);var hw=$('heroWhats');if(hw)hw.href='https://wa.me/'+WA+'?text='+encodeURIComponent('Olá! Vim pelo site e quero consultar o '+LOOKS[heroIdx].name+' ('+money(promo)+' na promoção até 31/12). Pode confirmar tamanho e disponibilidade?');
 }
 function setHero(i,manual){
   heroIdx=(i+LOOKS.length)%LOOKS.length;
