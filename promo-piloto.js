@@ -8,15 +8,15 @@ var WA='5511915124211';
 var A='assets/products/';
 function brl(v){return 'R$ '+v;}
 var ITEMS=[
- {slug:'terno-americano-azul-marinho',nome:'Terno americano azul-marinho',cat:'Ternos americanos',de:399,por:319,tamanhos:['46','50'],img:A+'americano-azul-marinho-2.webp'},
- {slug:'terno-americano-preto',nome:'Terno americano preto',cat:'Ternos americanos',de:399,por:319,tamanhos:['46'],img:A+'americano-preto-2.webp'},
- {slug:'terno-americano-marrom-caramelo',nome:'Terno americano marrom/caramelo',cat:'Ternos americanos',de:399,por:319,tamanhos:['48','54','56'],img:A+'americano-marrom-2.webp'},
- {slug:'terno-americano-off-white',nome:'Terno americano off-white',cat:'Ternos americanos',de:399,por:319,tamanhos:['54'],img:null},
- {slug:'terno-americano-vermelho',nome:'Terno americano vermelho',cat:'Ternos americanos',de:399,por:319,tamanhos:['56'],img:A+'americano-vermelho-2.webp'},
- {slug:'terno-americano-bege',nome:'Terno americano bege',cat:'Ternos americanos',de:399,por:319,tamanhos:['56'],img:A+'americano-caqui-2.webp'},
- {slug:'terno-italiano-bege-caqui',nome:'Terno italiano bege/cáqui',cat:'Ternos italianos',de:549,por:499,tamanhos:['48'],img:null},
- {slug:'terno-italiano-cinza-claro',nome:'Terno italiano cinza-claro',cat:'Ternos italianos',de:549,por:499,tamanhos:['50'],img:A+'italiano-xadrez-cinza-1.webp'},
- {slug:'terno-transpassado-cinza-xadrez',nome:'Terno transpassado cinza xadrez',cat:'Terno transpassado',de:699,por:649,tamanhos:['54'],img:null},
+ {slug:'terno-americano-azul-marinho',nome:'Terno americano azul-marinho',cat:'Ternos americanos',de:450,por:319,tamanhos:['46','50'],img:A+'americano-azul-marinho-2.webp'},
+ {slug:'terno-americano-preto',nome:'Terno americano preto',cat:'Ternos americanos',de:450,por:319,tamanhos:['46'],img:A+'americano-preto-2.webp'},
+ {slug:'terno-americano-marrom-caramelo',nome:'Terno americano marrom/caramelo',cat:'Ternos americanos',de:450,por:319,tamanhos:['48','54','56'],img:A+'americano-marrom-2.webp'},
+ {slug:'terno-americano-off-white',nome:'Terno americano off-white',cat:'Ternos americanos',de:450,por:319,tamanhos:['54'],img:null},
+ {slug:'terno-americano-vermelho',nome:'Terno americano vermelho',cat:'Ternos americanos',de:450,por:319,tamanhos:['56'],img:A+'americano-vermelho-2.webp'},
+ {slug:'terno-americano-bege',nome:'Terno americano bege',cat:'Ternos americanos',de:450,por:319,tamanhos:['56'],img:A+'americano-caqui-2.webp'},
+ {slug:'terno-italiano-bege-caqui',nome:'Terno italiano bege/cáqui',cat:'Ternos italianos',de:650,por:499,tamanhos:['48'],img:null},
+ {slug:'terno-italiano-cinza-claro',nome:'Terno italiano cinza-claro',cat:'Ternos italianos',de:650,por:499,tamanhos:['50'],img:A+'italiano-xadrez-cinza-1.webp'},
+ {slug:'terno-transpassado-cinza-xadrez',nome:'Terno transpassado cinza xadrez',cat:'Terno transpassado',de:850,por:649,tamanhos:['54'],img:null},
  {slug:'camisas-sociais',nome:'Camisas sociais',cat:'Camisas',de:null,por:120,tamanhos:['2','3','4','5','6'],img:null,nota:'17 unidades, 1 de cada variação. Cores: branca, azul-marinho, azul-claro/bebê, vinho/marsala, cinza, preta, mostarda/caramelo, verde e bege/mostarda. Confirmar cor e tamanho no WhatsApp.'},
  {slug:'camisas-com-abotoadura',nome:'Camisas sociais com abotoadura',cat:'Camisas',de:null,por:140,tamanhos:['3','6'],img:null,nota:'3 unidades: azul-claro tamanho 6, branca tamanho 6 e branca tamanho 3. Confirmar disponibilidade no WhatsApp.'},
  {slug:'gravatas',nome:'Gravatas',cat:'Gravatas',de:null,por:35,tamanhos:[],img:null,precoTxt:'R$ 35 ou 3 por R$ 100',nota:'54 unidades. Cores variadas: confirmar a cor no WhatsApp.'}
@@ -127,9 +127,9 @@ function hero(){
  var linha=document.getElementById('heroPromo');
  if(marrom){
   if(!linha){linha=el('p','crp-promo-hero');linha.id='heroPromo';cta.parentNode.parentNode.insertBefore(linha,cta.parentNode);}
-  var lt='Promoção de fim de ano até 31/12: terno americano de R$ 399 por R$ 319';if(linha.textContent!==lt)linha.textContent=lt;
+  var lt='Promoção de fim de ano até 31/12: terno americano de R$ 450 por R$ 319';if(linha.textContent!==lt)linha.textContent=lt;
   if(linha.style.display)linha.style.display='';
-  var novo='<s>R$ 399</s> R$ 319';
+  var novo='<s>R$ 450</s> R$ 319';
   if(preco.innerHTML!==novo)preco.innerHTML=novo;
   if(cta){var wh=waLink(ITEMS[2],null);if(cta.href!==wh)cta.href=wh;var ct='Consultar no WhatsApp — R$ 319';if(cta.textContent!==ct)cta.textContent=ct;}
  }else if(linha&&linha.style.display!=='none'){linha.style.display='none';}
