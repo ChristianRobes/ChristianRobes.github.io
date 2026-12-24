@@ -127,12 +127,12 @@ function hero(){
  var linha=document.getElementById('heroPromo');
  if(marrom){
   if(!linha){linha=el('p','crp-promo-hero');linha.id='heroPromo';cta.parentNode.parentNode.insertBefore(linha,cta.parentNode);}
-  linha.textContent='Promoção de fim de ano até 31/12: terno americano de R$ 399 por R$ 319';
-  linha.style.display='';
+  var lt='Promoção de fim de ano até 31/12: terno americano de R$ 399 por R$ 319';if(linha.textContent!==lt)linha.textContent=lt;
+  if(linha.style.display)linha.style.display='';
   var novo='<s>R$ 399</s> R$ 319';
   if(preco.innerHTML!==novo)preco.innerHTML=novo;
-  if(cta){cta.href=waLink(ITEMS[2],null);cta.textContent='Consultar no WhatsApp — R$ 319';}
- }else if(linha){linha.style.display='none';}
+  if(cta){var wh=waLink(ITEMS[2],null);if(cta.href!==wh)cta.href=wh;var ct='Consultar no WhatsApp — R$ 319';if(cta.textContent!==ct)cta.textContent=ct;}
+ }else if(linha&&linha.style.display!=='none'){linha.style.display='none';}
 }
 function ajustarCatalogo(){
  document.querySelectorAll('#grid .card').forEach(function(card){
