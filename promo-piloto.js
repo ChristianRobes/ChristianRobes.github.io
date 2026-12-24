@@ -121,12 +121,12 @@ function montarVitrine(){
  return true;
 }
 function hero(){
- var nome=document.getElementById('heroName'),preco=document.getElementById('heroPrice'),cta=document.getElementById('heroCta');
+ var nome=document.getElementById('heroName'),preco=document.getElementById('heroPrice'),cta=document.getElementById('heroWhats');
  if(!nome||!preco)return;
  var marrom=/marrom/i.test(nome.textContent||'');
  var linha=document.getElementById('heroPromo');
  if(marrom){
-  if(!linha){linha=el('p','crp-promo-hero');linha.id='heroPromo';preco.parentNode.insertBefore(linha,preco);}
+  if(!linha){linha=el('p','crp-promo-hero');linha.id='heroPromo';cta.parentNode.parentNode.insertBefore(linha,cta.parentNode);}
   linha.textContent='Promoção de fim de ano até 31/12: terno americano de R$ 399 por R$ 319';
   linha.style.display='';
   var novo='<s>R$ 399</s> R$ 319';
